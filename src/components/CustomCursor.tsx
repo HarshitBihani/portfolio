@@ -35,12 +35,12 @@ export default function CustomCursor() {
   return (
     <>
       <motion.div
-        className="pointer-events-none fixed left-0 top-0 z-[100] h-2 w-2 rounded-full bg-cyan-300 mix-blend-screen"
+        className="pointer-events-none fixed left-0 top-0 z-[100] h-2 w-2 rounded-full bg-accent-soft mix-blend-screen"
         style={{ x: sx, y: sy, translateX: "-50%", translateY: "-50%" }}
         animate={{ opacity: label ? 0 : 1 }}
       />
       <motion.div
-        className="pointer-events-none fixed left-0 top-0 z-[99] grid place-items-center rounded-full border border-violet-300/50 bg-bg/10 backdrop-blur-sm"
+        className="pointer-events-none fixed left-0 top-0 z-[99] grid place-items-center rounded-full border border-accent-soft/50 bg-bg/10 backdrop-blur-sm"
         style={{ x: sx, y: sy, translateX: "-50%", translateY: "-50%" }}
         animate={{ width: size, height: size, opacity: hovering ? 0.95 : 0.5 }}
         transition={{ type: "spring", stiffness: 300, damping: 24 }}

@@ -88,6 +88,10 @@ export type Project = {
   tech: string[];
   links: { label: string; href: string }[];
   featured?: boolean;
+  /** lucide-react icon name used on the card cover when no real image is available */
+  coverIcon?: string;
+  /** real screenshot/logo URL, used instead of the icon cover when available */
+  coverImage?: string;
 };
 
 export const projects: Project[] = [
@@ -107,6 +111,8 @@ export const projects: Project[] = [
       { label: "GitHub", href: "https://github.com/HarshitBihani/Sonic-Chess-Academy" },
     ],
     featured: true,
+    coverIcon: "Crown",
+    coverImage: "https://sonic-chess-academy.vercel.app/logo.png",
   },
   {
     title: "Real-Time Yoga Pose Detection",
@@ -120,6 +126,7 @@ export const projects: Project[] = [
     tech: ["Python", "Streamlit", "MediaPipe", "OpenCV"],
     links: [{ label: "GitHub", href: "https://github.com/HarshitBihani/Yoga_Pose_Detection" }],
     featured: true,
+    coverIcon: "ScanFace",
   },
   {
     title: "Agro-Aid — Smart Farming Platform",
@@ -133,6 +140,7 @@ export const projects: Project[] = [
     tech: ["HTML", "CSS", "JavaScript", "Flask", "Machine Learning"],
     links: [{ label: "GitHub", href: "https://github.com/Karma121221/Agro-Aid" }],
     featured: true,
+    coverIcon: "Sprout",
   },
   {
     title: "WhatsApp Restaurant Management Automation",
@@ -148,6 +156,7 @@ export const projects: Project[] = [
       { label: "GitHub", href: "https://github.com/HarshitBihani/n8n-WhatsApp_Restaurant_Management_System" },
     ],
     featured: true,
+    coverIcon: "Workflow",
   },
   {
     title: "NewsApp — News Aggregator",

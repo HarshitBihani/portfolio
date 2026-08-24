@@ -5,7 +5,6 @@ import ScrollProgress from "./components/ScrollProgress";
 import Navbar from "./components/Navbar";
 import Loader from "./components/Loader";
 import Hero from "./components/Hero";
-import IdentityMarquee from "./components/IdentityMarquee";
 import About from "./components/About";
 import Skills from "./components/Skills";
 import Experience from "./components/Experience";
@@ -30,7 +29,6 @@ export default function App() {
       <Navbar />
       <main className="relative" aria-hidden={!loaderDone}>
         <Hero />
-        <IdentityMarquee />
         <About />
         <Skills />
         <Experience />

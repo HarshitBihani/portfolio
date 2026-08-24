@@ -13,7 +13,7 @@ export default function About() {
   return (
     <section id="about" className="relative py-28 sm:py-36">
       <div className="mx-auto max-w-6xl px-6">
-        <SectionHeading eyebrow="About Me" title="A bit about who I am" number="01" />
+        <SectionHeading eyebrow="About Me" title="A bit about who I am" />
 
         <div className="mt-16 grid grid-cols-1 gap-12 md:grid-cols-[1fr_0.8fr]">
           <div className="space-y-5">
@@ -31,7 +31,7 @@ export default function About() {
                   key={f.label}
                   className="rounded-2xl glass p-5 transition-transform hover:-translate-y-1"
                 >
-                  <p className="font-mono text-[11px] uppercase tracking-[0.25em] text-cyan-300">
+                  <p className="font-mono text-[11px] uppercase tracking-[0.25em] text-accent-soft">
                     {f.label}
                   </p>
                   <p className="mt-2 font-display text-lg text-ink">{f.value}</p>

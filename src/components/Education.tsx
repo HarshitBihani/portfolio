@@ -8,7 +8,7 @@ export default function Education() {
   return (
     <section id="education" className="relative py-28 sm:py-36">
       <div className="mx-auto max-w-5xl px-6">
-        <SectionHeading eyebrow="Education" title="Academic background" number="05" />
+        <SectionHeading eyebrow="Education" title="Academic background" />
 
         <Stagger className="mt-16 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {education.map((edu) => (
@@ -17,13 +17,13 @@ export default function Education() {
               variants={staggerItem}
               className="flex flex-col rounded-2xl glass p-6 transition-transform hover:-translate-y-1.5"
             >
-              <div className="grid h-11 w-11 place-items-center rounded-xl bg-gradient-to-br from-violet-500/20 to-cyan-400/20 text-cyan-300">
+              <div className="grid h-11 w-11 place-items-center rounded-xl bg-gradient-to-br from-accent/20 to-accent/20 text-accent-soft">
                 <GraduationCap size={20} />
               </div>
               <h3 className="mt-4 font-display text-lg font-semibold text-ink">{edu.school}</h3>
               <p className="mt-1 text-sm text-ink-dim">{edu.degree}</p>
               <div className="mt-4 flex flex-1 items-end justify-between gap-2 pt-4">
-                <span className="font-mono text-[11px] uppercase tracking-wider text-cyan-300">
+                <span className="font-mono text-[11px] uppercase tracking-wider text-accent-soft">
                   {edu.period}
                 </span>
                 {edu.detail && (

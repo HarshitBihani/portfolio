@@ -13,7 +13,6 @@ export default function Skills() {
           eyebrow="Skills"
           title="Tools I build with"
           subtitle="Languages, frameworks and platforms I reach for across full-stack, AI/ML and automation work."
-          number="02"
         />
       </div>
 
@@ -38,7 +37,7 @@ export default function Skills() {
             <motion.div
               key={group.label}
               variants={staggerItem}
-              className="group rounded-2xl glass p-6 transition-all hover:-translate-y-1.5 hover:border-violet-400/40"
+              className="group rounded-2xl glass p-6 transition-all hover:-translate-y-1.5 hover:border-accent/40"
             >
               <h3 className="font-display text-lg font-semibold text-ink">
                 <span className="text-gradient">{group.label}</span>

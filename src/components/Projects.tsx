@@ -1,4 +1,4 @@
-import { ExternalLink } from "lucide-react";
+import { ExternalLink, Crown, ScanFace, Sprout, Workflow, type LucideIcon } from "lucide-react";
 import { Reveal, Stagger, staggerItem } from "./Reveal";
 import SectionHeading from "./SectionHeading";
 import TiltCard from "./TiltCard";
@@ -10,13 +10,41 @@ import { GithubIcon } from "../lib/icons";
 const featured = projects.filter((p) => p.featured);
 const more = projects.filter((p) => !p.featured);
 
+const COVER_ICONS: Record<string, LucideIcon> = { Crown, ScanFace, Sprout, Workflow };
+
+function CardCover({ project }: { project: (typeof featured)[number] }) {
+  const Icon = project.coverIcon ? COVER_ICONS[project.coverIcon] : null;
+
+  return (
+    <div className="relative -mx-7 -mt-7 mb-6 aspect-[16/10] overflow-hidden bg-bg-soft">
+      <div className="absolute inset-0 bg-grid opacity-40" />
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_40%,color-mix(in_srgb,var(--color-accent)_18%,transparent),transparent_70%)]" />
+      <div className="absolute inset-0 flex items-center justify-center transition-transform duration-500 ease-out group-hover:scale-110">
+        {project.coverImage ? (
+          <img
+            src={project.coverImage}
+            alt={`${project.title} logo`}
+            className="h-24 w-24 object-contain drop-shadow-[0_0_30px_rgba(62,166,255,0.35)] sm:h-28 sm:w-28"
+            loading="lazy"
+          />
+        ) : Icon ? (
+          <Icon className="h-16 w-16 text-accent-soft/70" strokeWidth={1.2} />
+        ) : null}
+      </div>
+      <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-surface to-transparent" />
+    </div>
+  );
+}
+
 function FeaturedCard({ project }: { project: (typeof featured)[number] }) {
   return (
-    <TiltCard className="flex h-full min-h-[520px] flex-col p-7 sm:min-h-[560px]">
+    <TiltCard className="flex h-full min-h-[540px] flex-col p-7 sm:min-h-[580px]">
+      <CardCover project={project} />
+
       <div className="flex items-start justify-between gap-4">
         <div>
           <h3 className="font-display text-xl font-semibold text-ink sm:text-2xl">{project.title}</h3>
-          <p className="mt-1 font-mono text-xs uppercase tracking-wider text-cyan-300">{project.period}</p>
+          <p className="mt-1 font-mono text-xs uppercase tracking-wider text-accent-soft">{project.period}</p>
         </div>
         <div className="flex flex-shrink-0 gap-2">
           {project.links.map((link) => (
@@ -28,7 +56,7 @@ function FeaturedCard({ project }: { project: (typeof featured)[number] }) {
               data-cursor-hover
               data-cursor-label="Open"
               aria-label={`${project.title} — ${link.label}`}
-              className="grid h-9 w-9 place-items-center rounded-full border border-white/10 text-ink-dim transition-colors hover:border-cyan-300/50 hover:text-cyan-300"
+              className="grid h-9 w-9 place-items-center rounded-full border border-white/10 text-ink-dim transition-colors hover:border-accent-soft/50 hover:text-accent-soft"
             >
               {link.label.toLowerCase().includes("github") ? (
                 <GithubIcon className="h-[15px] w-[15px]" />
@@ -46,7 +74,7 @@ function FeaturedCard({ project }: { project: (typeof featured)[number] }) {
         <ul className="mt-4 space-y-2">
           {project.points.map((point) => (
             <li key={point} className="flex gap-2.5 text-sm leading-relaxed text-ink-dim">
-              <span className="mt-2 h-1 w-1 flex-shrink-0 rounded-full bg-cyan-300" />
+              <span className="mt-2 h-1 w-1 flex-shrink-0 rounded-full bg-accent-soft" />
               {point}
             </li>
           ))}
@@ -75,7 +103,6 @@ export default function Projects() {
           eyebrow="Projects"
           title="Things I've built"
           subtitle="A mix of shipped products, internship work, and projects exploring AI, automation and data. Scroll to explore →"
-          number="04"
         />
       </div>
 
@@ -107,7 +134,7 @@ export default function Projects() {
                   rel="noreferrer"
                   data-cursor-hover
                   aria-label={project.title}
-                  className="mt-1 flex-shrink-0 text-ink-dim transition-colors hover:text-cyan-300"
+                  className="mt-1 flex-shrink-0 text-ink-dim transition-colors hover:text-accent-soft"
                 >
                   <GithubIcon className="h-4 w-4" />
                 </a>

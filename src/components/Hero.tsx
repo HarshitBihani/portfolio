@@ -89,7 +89,7 @@ export default function Hero() {
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
-            className="font-mono text-sm uppercase tracking-[0.35em] text-cyan-300"
+            className="font-mono text-sm uppercase tracking-[0.35em] text-accent-soft"
           >
             Hi, I&apos;m
           </motion.p>
@@ -149,7 +149,7 @@ export default function Hero() {
             <MagneticButton
               onClick={() => scrollTo("projects")}
               label="Go"
-              className="relative overflow-hidden rounded-full bg-gradient-to-r from-violet-500 to-cyan-400 px-7 py-3.5 font-mono text-xs font-semibold uppercase tracking-wider text-black"
+              className="relative overflow-hidden rounded-full bg-gradient-to-r from-accent to-accent px-7 py-3.5 font-mono text-xs font-semibold uppercase tracking-wider text-black"
             >
               View Projects
             </MagneticButton>
@@ -178,7 +178,7 @@ export default function Hero() {
                   rel="noreferrer"
                   aria-label={s.label}
                   data-cursor-hover
-                  className="grid h-11 w-11 place-items-center rounded-full glass text-ink-dim transition-colors hover:text-cyan-300"
+                  className="grid h-11 w-11 place-items-center rounded-full glass text-ink-dim transition-colors hover:text-accent-soft"
                 >
                   <Icon className="h-[18px] w-[18px]" />
                 </a>
@@ -194,8 +194,8 @@ export default function Hero() {
           className="relative mx-auto flex justify-center md:justify-end"
         >
           <div className="relative h-52 w-52 animate-float sm:h-64 sm:w-64">
-            <div className="absolute -inset-3 rounded-full bg-gradient-to-br from-violet-500/40 via-transparent to-cyan-400/40 blur-2xl" />
-            <div className="relative h-full w-full rounded-full p-[3px] bg-gradient-to-br from-violet-500 via-fuchsia-400 to-cyan-300 shadow-[0_0_60px_-10px_rgba(139,92,246,0.6)]">
+            <div className="absolute -inset-3 rounded-full bg-gradient-to-br from-accent/40 via-transparent to-accent/40 blur-2xl" />
+            <div className="relative h-full w-full rounded-full p-[3px] bg-gradient-to-br from-accent via-accent-soft to-accent-soft shadow-[0_0_60px_-10px_rgba(62,166,255,0.6)]">
               <img
                 src={profile.avatar}
                 alt={profile.name}
@@ -203,7 +203,7 @@ export default function Hero() {
                 loading="eager"
               />
             </div>
-            <span className="absolute -bottom-2 -right-2 rounded-full glass px-3 py-1.5 font-mono text-[10px] uppercase tracking-wider text-cyan-300">
+            <span className="absolute -bottom-2 -right-2 rounded-full glass px-3 py-1.5 font-mono text-[10px] uppercase tracking-wider text-accent-soft">
               Hyderabad, IN
             </span>
           </div>
@@ -223,7 +223,7 @@ export default function Hero() {
         <motion.span
           animate={{ y: [0, 8, 0] }}
           transition={{ duration: 1.6, repeat: Infinity, ease: "easeInOut" }}
-          className="h-8 w-[1.5px] bg-gradient-to-b from-cyan-300 to-transparent"
+          className="h-8 w-[1.5px] bg-gradient-to-b from-accent-soft to-transparent"
         />
       </motion.button>
     </section>

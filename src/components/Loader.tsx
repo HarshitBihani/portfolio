@@ -58,7 +58,7 @@ export default function Loader({ onDone }: { onDone: () => void }) {
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
-          className="font-mono text-xs uppercase tracking-[0.4em] text-cyan-300"
+          className="font-mono text-xs uppercase tracking-[0.4em] text-accent-soft"
         >
           Harshit Bihani
         </motion.p>
@@ -68,7 +68,7 @@ export default function Loader({ onDone }: { onDone: () => void }) {
         </div>
         <div className="h-[2px] w-40 overflow-hidden rounded-full bg-white/10 sm:w-56">
           <div
-            className="h-full bg-gradient-to-r from-violet-500 to-cyan-300"
+            className="h-full bg-gradient-to-r from-accent to-accent-soft"
             style={{ width: `${progress}%` }}
           />
         </div>

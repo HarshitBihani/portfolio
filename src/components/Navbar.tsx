@@ -60,7 +60,7 @@ export default function Navbar() {
         >
           <button
             onClick={() => go("hero")}
-            className="flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-br from-violet-500 to-cyan-400 font-display text-sm font-bold text-black"
+            className="flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-br from-accent to-accent font-display text-sm font-bold text-black"
             aria-label="Scroll to top"
           >
             {profile.initials}
@@ -79,7 +79,7 @@ export default function Navbar() {
               {active === link.id && (
                 <motion.span
                   layoutId="nav-pill"
-                  className="absolute inset-0 rounded-full bg-gradient-to-r from-violet-400 to-cyan-300"
+                  className="absolute inset-0 rounded-full bg-gradient-to-r from-accent to-accent-soft"
                   transition={{ type: "spring", stiffness: 350, damping: 30 }}
                 />
               )}
@@ -92,7 +92,7 @@ export default function Navbar() {
           href={profile.resumeUrl}
           target="_blank"
           rel="noreferrer"
-          className="hidden rounded-full glass px-5 py-2.5 font-mono text-xs uppercase tracking-wider text-ink transition-colors hover:text-cyan-300 md:block"
+          className="hidden rounded-full glass px-5 py-2.5 font-mono text-xs uppercase tracking-wider text-ink transition-colors hover:text-accent-soft md:block"
         >
           Resume
         </a>
@@ -126,7 +126,7 @@ export default function Navbar() {
                 key={link.id}
                 onClick={() => go(link.id)}
                 className={`rounded-xl px-4 py-2.5 text-left font-mono text-xs uppercase tracking-wider ${
-                  active === link.id ? "bg-white/10 text-cyan-300" : "text-ink-dim"
+                  active === link.id ? "bg-white/10 text-accent-soft" : "text-ink-dim"
                 }`}
               >
                 {link.label}

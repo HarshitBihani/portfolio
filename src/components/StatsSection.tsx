@@ -4,8 +4,8 @@ import { Reveal } from "./Reveal";
 import SectionHeading from "./SectionHeading";
 import { stats } from "../data/content";
 
-const GITHUB_STATS = `https://github-readme-stats.vercel.app/api?username=${stats.githubUsername}&show_icons=true&hide_border=true&bg_color=00000000&title_color=22d3ee&text_color=b8b8d1&icon_color=8b5cf6&ring_color=8b5cf6`;
-const GITHUB_STREAK = `https://github-readme-streak-stats.herokuapp.com/?user=${stats.githubUsername}&hide_border=true&background=00000000&stroke=00000000&ring=8b5cf6&fire=22d3ee&currStreakLabel=22d3ee&sideLabels=b8b8d1&currStreakNum=ede9fe&sideNums=ede9fe&dates=605f78`;
+const GITHUB_STATS = `https://github-readme-stats.vercel.app/api?username=${stats.githubUsername}&show_icons=true&hide_border=true&bg_color=00000000&title_color=3ea6ff&text_color=b8b8d1&icon_color=3ea6ff&ring_color=3ea6ff`;
+const GITHUB_STREAK = `https://github-readme-streak-stats.herokuapp.com/?user=${stats.githubUsername}&hide_border=true&background=00000000&stroke=00000000&ring=3ea6ff&fire=3ea6ff&currStreakLabel=3ea6ff&sideLabels=b8b8d1&currStreakNum=f2f1f7&sideNums=f2f1f7&dates=56565f`;
 const LEETCODE_CARD = `https://leetcard.jacoblin.cool/${stats.leetcodeUsername}?theme=dark&font=Inter&ext=heatmap`;
 
 /** Third-party stat-card services occasionally go down (rate limits, cold starts).
@@ -32,7 +32,6 @@ export default function StatsSection() {
           eyebrow="Live Stats"
           title="GitHub & LeetCode activity"
           subtitle="Pulled live — updates automatically as I ship code and solve problems."
-          number="07"
         />
 
         <div className="mt-16 grid grid-cols-1 gap-6 lg:grid-cols-2">
@@ -45,7 +44,7 @@ export default function StatsSection() {
                   target="_blank"
                   rel="noreferrer"
                   data-cursor-hover
-                  className="flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-cyan-300 hover:underline"
+                  className="flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-accent-soft hover:underline"
                 >
                   View Profile <ExternalLink size={12} />
                 </a>
@@ -66,7 +65,7 @@ export default function StatsSection() {
                   target="_blank"
                   rel="noreferrer"
                   data-cursor-hover
-                  className="flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-cyan-300 hover:underline"
+                  className="flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-accent-soft hover:underline"
                 >
                   View Profile <ExternalLink size={12} />
                 </a>

@@ -16,7 +16,7 @@ export default function TiltCard({
   const rotateY = useSpring(useTransform(px, [0, 1], [-8, 8]), { stiffness: 250, damping: 22 });
   const glowX = useTransform(px, [0, 1], ["0%", "100%"]);
   const glowY = useTransform(py, [0, 1], ["0%", "100%"]);
-  const background = useMotionTemplate`radial-gradient(360px circle at ${glowX} ${glowY}, rgba(139,92,246,0.16), transparent 60%)`;
+  const background = useMotionTemplate`radial-gradient(360px circle at ${glowX} ${glowY}, rgba(62,166,255,0.14), transparent 60%)`;
 
   function onMove(e: MouseEvent<HTMLDivElement>) {
     const rect = ref.current?.getBoundingClientRect();

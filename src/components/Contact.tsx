@@ -27,7 +27,7 @@ export default function Contact() {
     <section id="contact" className="relative py-28 sm:py-40">
       <div className="mx-auto max-w-4xl px-6 text-center">
         <Reveal>
-          <span className="font-mono text-xs uppercase tracking-[0.3em] text-cyan-300">
+          <span className="font-mono text-xs uppercase tracking-[0.3em] text-accent-soft">
             Get In Touch
           </span>
           <h2 className="mx-auto mt-4 max-w-2xl font-display text-3xl font-semibold text-ink sm:text-5xl">
@@ -44,7 +44,7 @@ export default function Contact() {
           <a
             href={`mailto:${profile.email}`}
             data-cursor-hover
-            className="group flex items-center gap-2 rounded-full bg-gradient-to-r from-violet-500 to-cyan-400 px-7 py-3.5 font-mono text-xs font-semibold uppercase tracking-wider text-black transition-transform hover:scale-105"
+            className="group flex items-center gap-2 rounded-full bg-gradient-to-r from-accent to-accent px-7 py-3.5 font-mono text-xs font-semibold uppercase tracking-wider text-black transition-transform hover:scale-105"
           >
             {profile.email}
             <ArrowUpRight size={14} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -52,7 +52,7 @@ export default function Contact() {
           <button
             onClick={copyEmail}
             data-cursor-hover
-            className="flex items-center gap-2 rounded-full glass px-6 py-3.5 font-mono text-xs uppercase tracking-wider text-ink-dim transition-colors hover:text-cyan-300"
+            className="flex items-center gap-2 rounded-full glass px-6 py-3.5 font-mono text-xs uppercase tracking-wider text-ink-dim transition-colors hover:text-accent-soft"
           >
             {copied ? <Check size={14} /> : <Copy size={14} />}
             {copied ? "Copied" : "Copy email"}
@@ -76,7 +76,7 @@ export default function Contact() {
                   rel="noreferrer"
                   aria-label={s.label}
                   data-cursor-hover
-                  className="grid h-12 w-12 place-items-center rounded-full glass text-ink-dim transition-colors hover:text-cyan-300"
+                  className="grid h-12 w-12 place-items-center rounded-full glass text-ink-dim transition-colors hover:text-accent-soft"
                 >
                   <Icon className="h-5 w-5" />
                 </a>
