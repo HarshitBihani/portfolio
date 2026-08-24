@@ -1,4 +1,4 @@
-import { Award, BookOpen, Trophy } from "lucide-react";
+import { Award, BookOpen, ExternalLink, Trophy } from "lucide-react";
 import { Reveal } from "./Reveal";
 import SectionHeading from "./SectionHeading";
 import { achievements, certifications, publications } from "../data/content";
@@ -29,6 +29,20 @@ function Column({
   );
 }
 
+function CertLink({ href, label = "View Certificate" }: { href: string; label?: string }) {
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noreferrer"
+      data-cursor-hover
+      className="mt-1.5 inline-flex items-center gap-1 font-mono text-[11px] uppercase tracking-wider text-cyan-300 hover:underline"
+    >
+      {label} <ExternalLink size={11} />
+    </a>
+  );
+}
+
 export default function CertsAchievements() {
   return (
     <section className="relative py-28 sm:py-36">
@@ -43,6 +57,7 @@ export default function CertsAchievements() {
                 <p className="mt-1 text-xs text-ink-dim">
                   {c.org} · {c.period}
                 </p>
+                {c.certUrl && <CertLink href={c.certUrl} />}
               </div>
             ))}
           </Column>
@@ -54,6 +69,7 @@ export default function CertsAchievements() {
                 <p className="mt-1 text-xs text-ink-dim">
                   {p.venue} · {p.period}
                 </p>
+                {p.certUrl && <CertLink href={p.certUrl} label="View Paper" />}
               </div>
             ))}
           </Column>
@@ -61,9 +77,25 @@ export default function CertsAchievements() {
           <Column icon={<Trophy size={18} />} title="Leadership & Achievements" delay={0.2}>
             <ul className="space-y-3">
               {achievements.map((a) => (
-                <li key={a} className="flex gap-2.5 text-sm leading-relaxed text-ink-dim">
+                <li key={a.text} className="flex gap-2.5 text-sm leading-relaxed text-ink-dim">
                   <span className="mt-1.5 h-1 w-1 flex-shrink-0 rounded-full bg-amber-400" />
-                  {a}
+                  <span>
+                    {a.text}
+                    {a.certUrl && (
+                      <>
+                        {" "}
+                        <a
+                          href={a.certUrl}
+                          target="_blank"
+                          rel="noreferrer"
+                          data-cursor-hover
+                          className="inline-flex items-center gap-0.5 font-mono text-[10px] uppercase tracking-wider text-cyan-300 hover:underline"
+                        >
+                          (certificate <ExternalLink size={9} />)
+                        </a>
+                      </>
+                    )}
+                  </span>
                 </li>
               ))}
             </ul>

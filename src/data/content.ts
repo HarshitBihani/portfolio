@@ -219,11 +219,13 @@ export const certifications = [
     title: "Oracle Cloud Infrastructure Certified Data Science Professional",
     org: "Oracle",
     period: "Feb 2025 – Aug 2025",
+    certUrl: "/certificates/oracle-cloud-data-science.pdf",
   },
   {
     title: "Python 101 for Data Science",
     org: "IBM / Etrain",
     period: "May 2025 – Jun 2025",
+    certUrl: "/certificates/python101-ibm.pdf",
   },
 ];
 
@@ -232,6 +234,7 @@ export const publications = [
     title: "IoT-enabled Gesture-Controlled Smart Home Switches",
     venue: "ICSCSP '25, Springer LNNS (SCOPUS)",
     period: "Jun 2025",
+    certUrl: "/certificates/icscsp-springer-paper.pdf",
   },
   {
     title: "Forecasting with OpenAI Transformer Model for S&P 500 Index",
@@ -241,12 +244,15 @@ export const publications = [
 ];
 
 export const achievements = [
-  "Top 100 National Selection — India Space Lab Internship Program",
-  "Administrator — leads a 1000+ member chess community at Shah Maat, IIT Madras",
-  "Secretary — organized chess tournaments at IIT Madras, doubling participation",
-  "Vice-Captain — coordinated tournaments with 450+ participants at VIT Bhopal",
-  "Champion — IIT Madras Paradox Chess Tournament (Top 1%)",
-  "U19 State Champion — Telangana State Chess Ranking",
+  {
+    text: "Top 100 National Selection — India Space Lab Internship Program",
+    certUrl: "/certificates/isl-space-lab-internship.pdf",
+  },
+  { text: "Administrator — leads a 1000+ member chess community at Shah Maat, IIT Madras" },
+  { text: "Secretary — organized chess tournaments at IIT Madras, doubling participation" },
+  { text: "Vice-Captain — coordinated tournaments with 450+ participants at VIT Bhopal" },
+  { text: "Champion — IIT Madras Paradox Chess Tournament (Top 1%)" },
+  { text: "U19 State Champion — Telangana State Chess Ranking" },
 ];
 
 export const stats = {
