@@ -13,6 +13,7 @@ export default function Skills() {
           eyebrow="Skills"
           title="Tools I build with"
           subtitle="Languages, frameworks and platforms I reach for across full-stack, AI/ML and automation work."
+          number="02"
         />
       </div>
 

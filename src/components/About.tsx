@@ -13,7 +13,7 @@ export default function About() {
   return (
     <section id="about" className="relative py-28 sm:py-36">
       <div className="mx-auto max-w-6xl px-6">
-        <SectionHeading eyebrow="About Me" title="A bit about who I am" />
+        <SectionHeading eyebrow="About Me" title="A bit about who I am" number="01" />
 
         <div className="mt-16 grid grid-cols-1 gap-12 md:grid-cols-[1fr_0.8fr]">
           <div className="space-y-5">

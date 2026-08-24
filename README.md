@@ -8,10 +8,12 @@ My personal portfolio site — built with React, TypeScript, Tailwind CSS, Frame
 
 - [Vite](https://vite.dev) + [React](https://react.dev) + TypeScript
 - [Tailwind CSS v4](https://tailwindcss.com)
-- [Framer Motion](https://motion.dev) for scroll reveals, page transitions & the tilt/glow project cards
-- [GSAP](https://gsap.com) (available for further scroll-driven effects)
-- [Lenis](https://lenis.darkroom.engineering) for smooth scrolling
-- Live GitHub / LeetCode stat cards, pulled at runtime
+- [Three.js](https://threejs.org) via [React Three Fiber](https://r3f.docs.pmnd.rs) — the distorted-blob 3D hero scene, code-split and lazy-loaded
+- [Framer Motion](https://motion.dev) for scroll reveals, kinetic text, the magnetic cursor & buttons
+- [GSAP](https://gsap.com) + ScrollTrigger for the pinned horizontal-scroll project gallery
+- [Lenis](https://lenis.darkroom.engineering) for smooth scrolling (synced to GSAP's ticker)
+- Live GitHub / LeetCode stat cards, pulled at runtime, with graceful fallback if the service is down
+- Intro loader, custom cursor with magnetic buttons, scroll-scrubbed kinetic typography
 
 ## Development
 

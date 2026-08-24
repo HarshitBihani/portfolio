@@ -2,12 +2,70 @@ import { ExternalLink } from "lucide-react";
 import { Reveal, Stagger, staggerItem } from "./Reveal";
 import SectionHeading from "./SectionHeading";
 import TiltCard from "./TiltCard";
+import HorizontalGallery from "./HorizontalGallery";
 import { motion } from "framer-motion";
 import { projects } from "../data/content";
 import { GithubIcon } from "../lib/icons";
 
 const featured = projects.filter((p) => p.featured);
 const more = projects.filter((p) => !p.featured);
+
+function FeaturedCard({ project }: { project: (typeof featured)[number] }) {
+  return (
+    <TiltCard className="flex h-full min-h-[520px] flex-col p-7 sm:min-h-[560px]">
+      <div className="flex items-start justify-between gap-4">
+        <div>
+          <h3 className="font-display text-xl font-semibold text-ink sm:text-2xl">{project.title}</h3>
+          <p className="mt-1 font-mono text-xs uppercase tracking-wider text-cyan-300">{project.period}</p>
+        </div>
+        <div className="flex flex-shrink-0 gap-2">
+          {project.links.map((link) => (
+            <a
+              key={link.label}
+              href={link.href}
+              target="_blank"
+              rel="noreferrer"
+              data-cursor-hover
+              data-cursor-label="Open"
+              aria-label={`${project.title} — ${link.label}`}
+              className="grid h-9 w-9 place-items-center rounded-full border border-white/10 text-ink-dim transition-colors hover:border-cyan-300/50 hover:text-cyan-300"
+            >
+              {link.label.toLowerCase().includes("github") ? (
+                <GithubIcon className="h-[15px] w-[15px]" />
+              ) : (
+                <ExternalLink size={15} />
+              )}
+            </a>
+          ))}
+        </div>
+      </div>
+
+      <p className="mt-4 text-sm leading-relaxed text-ink-dim sm:text-base">{project.description}</p>
+
+      {project.points.length > 0 && (
+        <ul className="mt-4 space-y-2">
+          {project.points.map((point) => (
+            <li key={point} className="flex gap-2.5 text-sm leading-relaxed text-ink-dim">
+              <span className="mt-2 h-1 w-1 flex-shrink-0 rounded-full bg-cyan-300" />
+              {point}
+            </li>
+          ))}
+        </ul>
+      )}
+
+      <div className="mt-6 flex flex-1 flex-wrap items-end gap-2 pt-2">
+        {project.tech.map((t) => (
+          <span
+            key={t}
+            className="rounded-lg border border-white/10 bg-white/[0.03] px-2.5 py-1 font-mono text-[11px] text-ink-dim"
+          >
+            {t}
+          </span>
+        ))}
+      </div>
+    </TiltCard>
+  );
+}
 
 export default function Projects() {
   return (
@@ -16,74 +74,21 @@ export default function Projects() {
         <SectionHeading
           eyebrow="Projects"
           title="Things I've built"
-          subtitle="A mix of shipped products, internship work, and projects exploring AI, automation and data."
+          subtitle="A mix of shipped products, internship work, and projects exploring AI, automation and data. Scroll to explore →"
+          number="04"
         />
+      </div>
 
-        <div className="mt-16 grid grid-cols-1 gap-8 lg:grid-cols-2">
-          {featured.map((project, i) => (
-            <Reveal key={project.title} delay={(i % 2) * 0.1}>
-              <TiltCard className="flex h-full flex-col p-7">
-                <div className="flex items-start justify-between gap-4">
-                  <div>
-                    <h3 className="font-display text-xl font-semibold text-ink sm:text-2xl">
-                      {project.title}
-                    </h3>
-                    <p className="mt-1 font-mono text-xs uppercase tracking-wider text-cyan-300">
-                      {project.period}
-                    </p>
-                  </div>
-                  <div className="flex flex-shrink-0 gap-2">
-                    {project.links.map((link) => (
-                      <a
-                        key={link.label}
-                        href={link.href}
-                        target="_blank"
-                        rel="noreferrer"
-                        data-cursor-hover
-                        aria-label={`${project.title} — ${link.label}`}
-                        className="grid h-9 w-9 place-items-center rounded-full border border-white/10 text-ink-dim transition-colors hover:border-cyan-300/50 hover:text-cyan-300"
-                      >
-                        {link.label.toLowerCase().includes("github") ? (
-                          <GithubIcon className="h-[15px] w-[15px]" />
-                        ) : (
-                          <ExternalLink size={15} />
-                        )}
-                      </a>
-                    ))}
-                  </div>
-                </div>
-
-                <p className="mt-4 text-sm leading-relaxed text-ink-dim sm:text-base">
-                  {project.description}
-                </p>
-
-                {project.points.length > 0 && (
-                  <ul className="mt-4 space-y-2">
-                    {project.points.map((point) => (
-                      <li key={point} className="flex gap-2.5 text-sm leading-relaxed text-ink-dim">
-                        <span className="mt-2 h-1 w-1 flex-shrink-0 rounded-full bg-cyan-300" />
-                        {point}
-                      </li>
-                    ))}
-                  </ul>
-                )}
-
-                <div className="mt-6 flex flex-wrap gap-2 pt-2">
-                  {project.tech.map((t) => (
-                    <span
-                      key={t}
-                      className="rounded-lg border border-white/10 bg-white/[0.03] px-2.5 py-1 font-mono text-[11px] text-ink-dim"
-                    >
-                      {t}
-                    </span>
-                  ))}
-                </div>
-              </TiltCard>
-            </Reveal>
+      <div className="mt-16">
+        <HorizontalGallery>
+          {featured.map((project) => (
+            <FeaturedCard key={project.title} project={project} />
           ))}
-        </div>
+        </HorizontalGallery>
+      </div>
 
-        <Reveal delay={0.1} className="mt-14">
+      <div className="mx-auto max-w-6xl px-6">
+        <Reveal delay={0.1} className="mt-6">
           <h3 className="font-display text-lg font-semibold text-ink-dim">More projects</h3>
         </Reveal>
 

@@ -1,7 +1,10 @@
-import { useEffect, useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
+import { motion, AnimatePresence, useMotionValueEvent, useScroll } from "framer-motion";
 import { profile, socials } from "../data/content";
 import { GithubIcon, LinkedinIcon, LeetcodeIcon, MailIcon } from "../lib/icons";
+import { useMagnetic } from "../lib/useMagnetic";
+
+const HeroScene = lazy(() => import("./three/HeroScene"));
 
 const ICONS: Record<string, React.ComponentType<{ className?: string }>> = {
   github: GithubIcon,
@@ -14,8 +17,44 @@ function scrollTo(id: string) {
   document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
+function MagneticButton({
+  onClick,
+  className,
+  children,
+  label,
+}: {
+  onClick: () => void;
+  className: string;
+  children: React.ReactNode;
+  label: string;
+}) {
+  const magnetic = useMagnetic(0.3);
+  return (
+    <motion.button
+      ref={magnetic.ref as React.RefObject<HTMLButtonElement>}
+      onClick={onClick}
+      onMouseMove={magnetic.onMouseMove}
+      onMouseLeave={magnetic.onMouseLeave}
+      style={magnetic.style}
+      data-cursor-hover
+      data-cursor-label={label}
+      className={className}
+    >
+      {children}
+    </motion.button>
+  );
+}
+
 export default function Hero() {
   const [roleIndex, setRoleIndex] = useState(0);
+  const [show3d, setShow3d] = useState(false);
+  const heroRef = useRef<HTMLDivElement>(null);
+  const scrollProgress = useRef(0);
+
+  const { scrollYProgress } = useScroll({ target: heroRef, offset: ["start start", "end start"] });
+  useMotionValueEvent(scrollYProgress, "change", (v) => {
+    scrollProgress.current = v;
+  });
 
   useEffect(() => {
     const id = setInterval(() => {
@@ -24,9 +63,27 @@ export default function Hero() {
     return () => clearInterval(id);
   }, []);
 
+  useEffect(() => {
+    const fine = window.matchMedia("(min-width: 640px)").matches;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    setShow3d(fine && !reduce && typeof window !== "undefined" && !!window.WebGLRenderingContext);
+  }, []);
+
   return (
-    <section id="hero" className="relative flex min-h-screen items-center overflow-hidden pt-28 pb-20">
-      <div className="mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-14 px-6 md:grid-cols-[1.15fr_0.85fr]">
+    <section
+      id="hero"
+      ref={heroRef}
+      className="relative flex min-h-[100svh] items-center overflow-hidden pt-28 pb-20"
+    >
+      {show3d && (
+        <div className="absolute inset-0 -z-[1]">
+          <Suspense fallback={null}>
+            <HeroScene scrollRef={scrollProgress} />
+          </Suspense>
+        </div>
+      )}
+
+      <div className="mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-14 px-6 md:grid-cols-[1.2fr_0.8fr]">
         <div>
           <motion.p
             initial={{ opacity: 0, y: 16 }}
@@ -37,14 +94,28 @@ export default function Hero() {
             Hi, I&apos;m
           </motion.p>
 
-          <motion.h1
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.1 }}
-            className="mt-3 font-display text-5xl font-bold leading-[1.05] text-ink sm:text-6xl lg:text-7xl"
-          >
-            Harshit <span className="text-gradient">Bihani</span>
-          </motion.h1>
+          <h1 className="mt-3 font-display text-[15vw] font-bold leading-[0.9] text-ink sm:text-7xl lg:text-8xl">
+            <span className="block overflow-hidden">
+              <motion.span
+                initial={{ y: "110%" }}
+                animate={{ y: "0%" }}
+                transition={{ duration: 0.8, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+                className="block"
+              >
+                Harshit
+              </motion.span>
+            </span>
+            <span className="block overflow-hidden">
+              <motion.span
+                initial={{ y: "110%" }}
+                animate={{ y: "0%" }}
+                transition={{ duration: 0.8, delay: 0.22, ease: [0.16, 1, 0.3, 1] }}
+                className="text-gradient block"
+              >
+                Bihani
+              </motion.span>
+            </span>
+          </h1>
 
           <div className="mt-5 h-9 overflow-hidden font-display text-xl text-ink-dim sm:text-2xl">
             <AnimatePresence mode="wait">
@@ -63,7 +134,7 @@ export default function Hero() {
           <motion.p
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.3 }}
+            transition={{ duration: 0.6, delay: 0.4 }}
             className="mt-6 max-w-xl text-base leading-relaxed text-ink-dim sm:text-lg"
           >
             {profile.tagline}
@@ -72,29 +143,29 @@ export default function Hero() {
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.42 }}
+            transition={{ duration: 0.6, delay: 0.52 }}
             className="mt-9 flex flex-wrap items-center gap-4"
           >
-            <button
+            <MagneticButton
               onClick={() => scrollTo("projects")}
-              data-cursor-hover
-              className="group relative overflow-hidden rounded-full bg-gradient-to-r from-violet-500 to-cyan-400 px-7 py-3.5 font-mono text-xs font-semibold uppercase tracking-wider text-black transition-transform hover:scale-105"
+              label="Go"
+              className="relative overflow-hidden rounded-full bg-gradient-to-r from-violet-500 to-cyan-400 px-7 py-3.5 font-mono text-xs font-semibold uppercase tracking-wider text-black"
             >
               View Projects
-            </button>
-            <button
+            </MagneticButton>
+            <MagneticButton
               onClick={() => scrollTo("contact")}
-              data-cursor-hover
-              className="rounded-full glass px-7 py-3.5 font-mono text-xs font-semibold uppercase tracking-wider text-ink transition-colors hover:text-cyan-300"
+              label="Hi"
+              className="rounded-full glass px-7 py-3.5 font-mono text-xs font-semibold uppercase tracking-wider text-ink"
             >
               Get In Touch
-            </button>
+            </MagneticButton>
           </motion.div>
 
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            transition={{ duration: 0.6, delay: 0.55 }}
+            transition={{ duration: 0.6, delay: 0.65 }}
             className="mt-10 flex items-center gap-4"
           >
             {socials.map((s) => {
@@ -117,20 +188,24 @@ export default function Hero() {
         </div>
 
         <motion.div
-          initial={{ opacity: 0, scale: 0.85 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.8, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-          className="relative mx-auto flex h-64 w-64 items-center justify-center sm:h-80 sm:w-80"
+          initial={{ opacity: 0, scale: 0.85, y: 20 }}
+          animate={{ opacity: 1, scale: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
+          className="relative mx-auto flex justify-center md:justify-end"
         >
-          <div className="absolute inset-0 animate-spin-slow rounded-full border border-dashed border-violet-400/30" />
-          <div className="absolute -inset-4 rounded-full bg-gradient-to-br from-violet-500/30 via-transparent to-cyan-400/30 blur-2xl" />
-          <div className="relative h-full w-full animate-float rounded-full p-[3px] bg-gradient-to-br from-violet-500 via-fuchsia-400 to-cyan-300">
-            <img
-              src={profile.avatar}
-              alt={profile.name}
-              className="h-full w-full rounded-full border-4 border-bg object-cover"
-              loading="eager"
-            />
+          <div className="relative h-52 w-52 animate-float sm:h-64 sm:w-64">
+            <div className="absolute -inset-3 rounded-full bg-gradient-to-br from-violet-500/40 via-transparent to-cyan-400/40 blur-2xl" />
+            <div className="relative h-full w-full rounded-full p-[3px] bg-gradient-to-br from-violet-500 via-fuchsia-400 to-cyan-300 shadow-[0_0_60px_-10px_rgba(139,92,246,0.6)]">
+              <img
+                src={profile.avatar}
+                alt={profile.name}
+                className="h-full w-full rounded-full border-4 border-bg object-cover"
+                loading="eager"
+              />
+            </div>
+            <span className="absolute -bottom-2 -right-2 rounded-full glass px-3 py-1.5 font-mono text-[10px] uppercase tracking-wider text-cyan-300">
+              Hyderabad, IN
+            </span>
           </div>
         </motion.div>
       </div>
@@ -142,6 +217,7 @@ export default function Hero() {
         transition={{ duration: 1, delay: 1 }}
         className="absolute bottom-8 left-1/2 flex -translate-x-1/2 flex-col items-center gap-2 text-ink-faint"
         aria-label="Scroll down"
+        data-cursor-hover
       >
         <span className="font-mono text-[10px] uppercase tracking-[0.3em]">Scroll</span>
         <motion.span

@@ -32,6 +32,7 @@ export default function StatsSection() {
           eyebrow="Live Stats"
           title="GitHub & LeetCode activity"
           subtitle="Pulled live — updates automatically as I ship code and solve problems."
+          number="07"
         />
 
         <div className="mt-16 grid grid-cols-1 gap-6 lg:grid-cols-2">

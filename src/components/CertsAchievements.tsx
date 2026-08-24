@@ -47,7 +47,7 @@ export default function CertsAchievements() {
   return (
     <section className="relative py-28 sm:py-36">
       <div className="mx-auto max-w-6xl px-6">
-        <SectionHeading eyebrow="Recognition" title="Certifications, publications & achievements" />
+        <SectionHeading eyebrow="Recognition" title="Certifications, publications & achievements" number="06" />
 
         <div className="mt-16 grid grid-cols-1 gap-6 lg:grid-cols-3">
           <Column icon={<Award size={18} />} title="Certifications" delay={0}>

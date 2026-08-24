@@ -8,7 +8,7 @@ export default function Education() {
   return (
     <section id="education" className="relative py-28 sm:py-36">
       <div className="mx-auto max-w-5xl px-6">
-        <SectionHeading eyebrow="Education" title="Academic background" />
+        <SectionHeading eyebrow="Education" title="Academic background" number="05" />
 
         <Stagger className="mt-16 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {education.map((edu) => (

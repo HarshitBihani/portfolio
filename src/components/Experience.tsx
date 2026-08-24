@@ -6,7 +6,7 @@ export default function Experience() {
   return (
     <section id="experience" className="relative py-28 sm:py-36">
       <div className="mx-auto max-w-4xl px-6">
-        <SectionHeading eyebrow="Experience" title="Where I've worked" />
+        <SectionHeading eyebrow="Experience" title="Where I've worked" number="03" />
 
         <div className="relative mt-16">
           <div className="absolute left-[7px] top-2 bottom-2 w-px bg-gradient-to-b from-violet-400/60 via-cyan-300/40 to-transparent sm:left-[9px]" />

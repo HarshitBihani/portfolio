@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import Lenis from "@studio-freight/lenis";
+import { gsap, ScrollTrigger } from "./gsap";
 
 export function useLenis() {
   useEffect(() => {
@@ -12,15 +13,18 @@ export function useLenis() {
       smoothWheel: true,
     });
 
-    let rafId: number;
-    function raf(time: number) {
-      lenis.raf(time);
-      rafId = requestAnimationFrame(raf);
+    // keep ScrollTrigger's cached positions in sync with Lenis's virtual scroll
+    lenis.on("scroll", ScrollTrigger.update);
+
+    // drive both Lenis and GSAP off the same ticker so animations stay in lockstep
+    function tick(time: number) {
+      lenis.raf(time * 1000);
     }
-    rafId = requestAnimationFrame(raf);
+    gsap.ticker.add(tick);
+    gsap.ticker.lagSmoothing(0);
 
     return () => {
-      cancelAnimationFrame(rafId);
+      gsap.ticker.remove(tick);
       lenis.destroy();
     };
   }, []);
